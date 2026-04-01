@@ -1,0 +1,613 @@
+body {
+    background-color: #0f0f0f;
+    color: white;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    margin-top: 150px;
+}
+
+h1 {
+    color: #ff4d6d;
+    font-size: 40px;
+}
+
+.photo {
+    width: 300px;
+    border-radius: 20px;
+    margin: 20px auto;
+    display: block;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ff1e4d;
+}
+
+input {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+}
+
+#error {
+    color: #ff4d6d;
+    margin-top: 10px;
+}
+
+.floating-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.floating-hearts span {
+    position: absolute;
+    color: #ff4d6d;
+    font-size: 24px;
+    animation: floatUp 6s linear infinite;
+    bottom: -20px;
+}
+
+.floating-hearts span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-hearts span:nth-child(2) {
+    left: 30%;
+    animation-delay: 2s;
+}
+
+.floating-hearts span:nth-child(3) {
+    left: 50%;
+    animation-delay: 4s;
+}
+
+.floating-hearts span:nth-child(4) {
+    left: 70%;
+    animation-delay: 1s;
+}
+
+.floating-hearts span:nth-child(5) {
+    left: 90%;
+    animation-delay: 3s;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* Floating photos */
+.floating-photos {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1; /* Keep behind the card */
+}
+
+.floating-photo {
+    position: absolute;
+    width: 150px; /* Square size */
+    height: 150px; /* Square */
+    border-radius: 10px; /* Slight rounding for square look */
+    object-fit: cover;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+.floating-photo.photo1 {
+    top: 20%;
+    left: 10%;
+    animation: floatAround1 12s linear infinite; /* Different direction */
+}
+
+.floating-photo.photo2 {
+    top: 40%;
+    right: 10%;
+    animation: floatAround2 12s linear infinite; /* Different direction */
+}
+
+.floating-photo.photo3 {
+    bottom: 30%;
+    left: 20%;
+    animation: floatAround3 12s linear infinite; /* Different direction */
+}
+
+.floating-photo.photo4 {
+    bottom: 20%;
+    right: 20%;
+    animation: floatAround4 12s linear infinite; /* Different direction */
+}
+
+.floating-photo.photo5 {
+    top: 10%;
+    left: 50%;
+    animation: floatAround5 12s linear infinite; /* Different direction */
+}
+
+.floating-photo.photo6 {
+    bottom: 40%;
+    left: 60%;
+    animation: floatAround6 12s linear infinite; /* Different direction */
+}
+
+.floating-photo.photo7 {
+    top: 60%;
+    right: 30%;
+    animation: floatAround7 12s linear infinite; /* Different direction */
+}
+
+/* Unique animations for different directions and collision avoidance */
+@keyframes floatAround1 {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(100px, 0) rotate(90deg); } /* Right */
+    50% { transform: translate(100px, -50px) rotate(180deg); } /* Up, reverse to avoid */
+    75% { transform: translate(0, -50px) rotate(270deg); } /* Left */
+    100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+@keyframes floatAround2 {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(-100px, 0) rotate(-90deg); } /* Left */
+    50% { transform: translate(-100px, 50px) rotate(-180deg); } /* Down, reverse */
+    75% { transform: translate(0, 50px) rotate(-270deg); } /* Right */
+    100% { transform: translate(0, 0) rotate(-360deg); }
+}
+
+@keyframes floatAround3 {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(0, 100px) rotate(90deg); } /* Down */
+    50% { transform: translate(50px, 100px) rotate(180deg); } /* Right, reverse */
+    75% { transform: translate(50px, 0) rotate(270deg); } /* Up */
+    100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+@keyframes floatAround4 {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(0, -100px) rotate(-90deg); } /* Up */
+    50% { transform: translate(-50px, -100px) rotate(-180deg); } /* Left, reverse */
+    75% { transform: translate(-50px, 0) rotate(-270deg); } /* Down */
+    100% { transform: translate(0, 0) rotate(-360deg); }
+}
+
+@keyframes floatAround5 {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(80px, 80px) rotate(45deg); } /* Diagonal down-right */
+    50% { transform: translate(80px, -80px) rotate(135deg); } /* Up-right, reverse */
+    75% { transform: translate(-80px, -80px) rotate(225deg); } /* Up-left */
+    100% { transform: translate(0, 0) rotate(315deg); }
+}
+
+@keyframes floatAround6 {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(-80px, -80px) rotate(-45deg); } /* Diagonal up-left */
+    50% { transform: translate(-80px, 80px) rotate(-135deg); } /* Down-left, reverse */
+    75% { transform: translate(80px, 80px) rotate(-225deg); } /* Down-right */
+    100% { transform: translate(0, 0) rotate(-315deg); }
+}
+
+@keyframes floatAround7 {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(60px, -60px) rotate(60deg); } /* Up-right */
+    50% { transform: translate(-60px, -60px) rotate(120deg); } /* Up-left, reverse */
+    75% { transform: translate(-60px, 60px) rotate(180deg); } /* Down-left */
+    100% { transform: translate(0, 0) rotate(240deg); }
+}
+
+/* Card styling for letter.html */
+.container {
+    background-color: #fff; /* White card background for contrast */
+    border: 2px solid #ff4d6d; /* Pink border like a card edge */
+    border-radius: 15px; /* Rounded corners for a card shape */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); /* Shadow for depth, like a lifted card */
+    padding: 40px; /* Space inside the card */
+    max-width: 500px; /* Keep it card-sized, not full width */
+    margin: 50px auto; /* Center the card on the page */
+    position: relative; /* For adding "flaps" */
+    z-index: 2; /* Keep above photos */
+}
+
+/* Add a "flap" effect at the top (like an open card) */
+.container::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 20px;
+    background-color: #ff4d6d;
+    border-radius: 10px 10px 0 0;
+    z-index: -1;
+}
+
+/* Style the text inside the card */
+.container h1 {
+    color: #ff4d6d; /* Pink title */
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.container p {
+    color: #333; /* Dark text for readability on white background */
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: left; /* Letter-like alignment */
+    margin-bottom: 15px;
+}
+
+.container a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #ff4d6d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Mobile-friendly adjustments */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+        margin-top: 100px;
+    }
+    .photo {
+        width: 250px;
+    }
+    .letter-box {
+        padding: 15px;
+    }
+    .floating-photo {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+/* Smooth transitions for buttons */
+button, a {
+    transition: background-color 0.3s ease;
+}
+
+/* Ensure hearts don't overlap text */
+.hearts, .floating-hearts {
+    pointer-events: none; /* Prevents interference */
+}
+
+.starry-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Doesn't interfere with clicks */
+    z-index: -1; /* Behind all content */
+    overflow: hidden;
+}
+
+.starry-bg .dot {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.6); /* Semi-transparent white dots */
+    border-radius: 50%; /* Circular dots */
+}
+
+/* Positioning and animations for 30 dots (all start at the same time) */
+.starry-bg .dot:nth-child(1) {
+    top: 10%;
+    left: 20%;
+    animation: floatAround1 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(2) {
+    top: 30%;
+    left: 70%;
+    animation: floatAround2 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(3) {
+    top: 50%;
+    left: 10%;
+    animation: floatAround3 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(4) {
+    top: 70%;
+    left: 80%;
+    animation: floatAround4 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(5) {
+    top: 20%;
+    left: 50%;
+    animation: floatAround5 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(6) {
+    top: 60%;
+    left: 30%;
+    animation: floatAround6 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(7) {
+    top: 40%;
+    left: 90%;
+    animation: floatAround7 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(8) {
+    top: 80%;
+    left: 40%;
+    animation: floatAround8 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(9) {
+    top: 15%;
+    left: 60%;
+    animation: floatAround9 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(10) {
+    top: 85%;
+    left: 15%;
+    animation: floatAround10 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(11) {
+    top: 25%;
+    left: 35%;
+    animation: floatAround1 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(12) {
+    top: 55%;
+    left: 75%;
+    animation: floatAround2 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(13) {
+    top: 35%;
+    left: 5%;
+    animation: floatAround3 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(14) {
+    top: 75%;
+    left: 55%;
+    animation: floatAround4 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(15) {
+    top: 5%;
+    left: 85%;
+    animation: floatAround5 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(16) {
+    top: 65%;
+    left: 25%;
+    animation: floatAround6 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(17) {
+    top: 45%;
+    left: 95%;
+    animation: floatAround7 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(18) {
+    top: 90%;
+    left: 45%;
+    animation: floatAround8 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(19) {
+    top: 12%;
+    left: 65%;
+    animation: floatAround9 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(20) {
+    top: 88%;
+    left: 20%;
+    animation: floatAround10 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(21) {
+    top: 28%;
+    left: 40%;
+    animation: floatAround1 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(22) {
+    top: 58%;
+    left: 80%;
+    animation: floatAround2 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(23) {
+    top: 38%;
+    left: 12%;
+    animation: floatAround3 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(24) {
+    top: 78%;
+    left: 60%;
+    animation: floatAround4 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(25) {
+    top: 8%;
+    left: 90%;
+    animation: floatAround5 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(26) {
+    top: 68%;
+    left: 35%;
+    animation: floatAround6 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(27) {
+    top: 48%;
+    left: 100%;
+    animation: floatAround7 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(28) {
+    top: 95%;
+    left: 50%;
+    animation: floatAround8 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(29) {
+    top: 18%;
+    left: 70%;
+    animation: floatAround9 25s linear infinite;
+    animation-delay: 0s;
+}
+
+.starry-bg .dot:nth-child(30) {
+    top: 82%;
+    left: 25%;
+    animation: floatAround10 25s linear infinite;
+    animation-delay: 0s;
+}
+
+/* Unique slow animations for different directions */
+@keyframes floatAround1 {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(50px, -50px); }
+    50% { transform: translate(100px, -100px); }
+    75% { transform: translate(50px, -50px); }
+    100% { transform: translate(0, 0); }
+}
+
+@keyframes floatAround2 {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-50px, 50px); }
+    50% { transform: translate(-100px, 100px); }
+    75% { transform: translate(-50px, 50px); }
+    100% { transform: translate(0, 0); }
+}
+
+@keyframes floatAround3 {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(0, 100px); }
+    50% { transform: translate(0, 200px); }
+    75% { transform: translate(0, 100px); }
+    100% { transform: translate(0, 0); }
+}
+
+@keyframes floatAround4 {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(100px, 0); }
+    50% { transform: translate(200px, 0); }
+    75% { transform: translate(100px, 0); }
+    100% { transform: translate(0, 0); }
+}
+
+@keyframes floatAround5 {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(70px, 70px); }
+    50% { transform: translate(140px, 140px); }
+    75% { transform: translate(70px, 70px); }
+    100% { transform: translate(0, 0); }
+}
+
+@keyframes floatAround6 {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-70px, -70px); }
+    50% { transform: translate(-140px, -140px); }
+    75% { transform: translate(-70px, -70px); }
+    100% { transform: translate(0, 0); }
+}
+
+@keyframes floatAround7 {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(50px, 100px); }
+    50% { transform: translate(100px, 200px); }
+    75% { transform: translate(50px, 100px); }
+    100% { transform: translate(0, 0); }
+}
+
+@keyframes floatAround8 {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-50px, -100px); }
+    50% { transform: translate(-100px, -200px); }
+    75% { transform: translate(-50px, -100px); }
+    100% { transform: translate(0, 0); }
+}
+
+@keyframes floatAround9 {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(80px, -40px); }
+    50% { transform: translate(160px, -80px); }
+    75% { transform: translate(80px, -40px); }
+    100% { transform: translate(0, 0); }
+}
+
+@keyframes floatAround10 {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-80px, 40px); }
+    50% { transform: translate(-160px, 80px); }
+    75% { transform: translate(-80px, 40px); }
+    100% { transform: translate(0, 0); }
+}

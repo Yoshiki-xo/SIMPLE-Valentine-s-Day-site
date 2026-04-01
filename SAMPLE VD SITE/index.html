@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HAZEL</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+
+<div class="starry-bg">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+</div>
+
+<div class="floating-hearts">
+    <span>❤️</span>
+    <span>❤️</span>
+    <span>❤️</span>
+    <span>❤️</span>
+    <span>❤️</span>
+</div>
+
+<div class="container">
+    <h1>PLEASE ENTER YOUR PASSWORD</h1> 
+    
+    <input type="password" id="password" placeholder="Enter Password">
+    <br><br>
+    <button onclick="checkPassword()">Open</button>
+
+    <p id="error"></p>
+</div>
+
+<script>
+(function() {
+    emailjs.init("ReJFQQaBrn60TJnc0"); // public Key ng email kasi makakalimutin
+})();
+
+function checkPassword() {
+    var password = document.getElementById("password").value;
+
+    if(password === "052323") {
+        // Popup: Are you sure?
+        var confirmOpen = confirm("Are you sure you want to open? Yes or No. If no, why?");
+        
+        if (confirmOpen) {
+            // Send notification that the site has been opened (only once)
+            if (!localStorage.getItem('siteOpened')) {
+                emailjs.send("service_xu1jpmi", "template_08a05bi", {
+                    reason: "The Valentine's site has been opened! Timestamp: " + new Date().toLocaleString()
+                }).then(function(response) {
+                    localStorage.setItem('siteOpened', 'true'); // Mark as sent
+                }, function(error) {
+                    console.error("EmailJS error:", error);
+                });
+            }
+            // Yes: Go to main.html
+            window.location.href = "main.html";
+        } else {
+            // No: Ask for reason
+            var reason = prompt("Why not? Please tell me:");
+            
+            if (reason) {
+                // Send reason via EmailJS
+                emailjs.send("service_xu1jpmi", "template_08a05bi", {
+                    reason: reason
+                }).then(function(response) {
+                    alert("Thank you for your feedback! I've sent it to my email.");
+                }, function(error) {
+                    alert("Oops, something went wrong sending the email. Try again.");
+                    console.error("EmailJS error:", error);
+                });
+            } else {
+                alert("No reason provided. The site remains closed.");
+            }
+        }
+    } else {
+        document.getElementById("error").innerText = " DO YOU STILL REMEMBER ME?";
+    }
+}
+</script>
+
+<script src="hearts.js"></script>
+
+<audio controls autoplay loop>
+    <source src="sayo.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>
